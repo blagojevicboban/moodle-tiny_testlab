@@ -1,0 +1,36 @@
+{{!
+    @template tiny_testlab/dialog
+
+    Body of the TestLab dialog in TinyMCE: ready exercise, title and a preview.
+
+    @copyright  2026 Boban Blagojević
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * presets - id, name, selected
+    * title - title the teacher set, or empty
+
+    Example context (json):
+    {
+        "presets": [{"id": "design-discount", "name": "Discount on a bill", "selected": true}],
+        "title": ""
+    }
+}}
+<div class="tiny-testlab-dialog">
+    <div class="alert alert-danger d-none" data-region="error" role="alert"></div>
+    <div class="mb-3">
+        <label for="tiny-testlab-preset">{{#str}}presetlabel, tiny_testlab{{/str}}</label>
+        <select class="custom-select form-select" id="tiny-testlab-preset" data-setting="preset">
+            {{#presets}}
+            <option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>
+            {{/presets}}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="tiny-testlab-title">{{#str}}titlelabel, tiny_testlab{{/str}}</label>
+        <input type="text" class="form-control" id="tiny-testlab-title" data-setting="title" value="{{title}}"
+            maxlength="200" placeholder="{{#str}}titlehelp, tiny_testlab{{/str}}">
+    </div>
+    <h3 class="h6">{{#str}}previewlabel, tiny_testlab{{/str}}</h3>
+    <div data-region="preview"></div>
+</div>
