@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 (2026-12-11)
+
+The dialog offers the unit testing exercises of filter_testlab 0.2.0, with a working preview.
+
 ## 0.1.0 (2026-12-11)
 
 First version, the skeleton of the plugin: a TinyMCE button that inserts a ready exercise, with an optional title.
