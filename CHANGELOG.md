@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 (2026-12-11)
+
+- The dialog offers the ready web service exercises of `filter_testlab` 0.5.0.
+
 ## 0.4.0 (2026-12-11)
 
 - The dialog offers the ready coverage exercises of `filter_testlab` 0.4.0.
