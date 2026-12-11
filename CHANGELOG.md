@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0 (2026-12-12)
+
+- The dialog offers the ready load testing exercises of `filter_testlab` 0.7.0.
+
 ## 0.6.0 (2026-12-12)
 
 - The dialog offers the ready web application exercises of `filter_testlab` 0.6.0.
