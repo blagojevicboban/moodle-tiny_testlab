@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-12-11)
+
+- The dialog offers the ready exercises of test design of `filter_testlab` 0.3.0.
+
 ## 0.2.0 (2026-12-11)
 
 The dialog offers the unit testing exercises of filter_testlab 0.2.0, with a working preview.
