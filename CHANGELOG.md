@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0 (2026-12-12)
+
+First stable release for `filter_testlab` 1.0.0 (28 exercises).
+
 ## 0.8.0 (2026-12-12)
 
 - The dialog offers the ready document exercises and the two new unit testing exercises of `filter_testlab` 0.8.0.
