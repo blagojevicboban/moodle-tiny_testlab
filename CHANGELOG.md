@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0 (2026-12-12)
+
+- The dialog offers the ready document exercises and the two new unit testing exercises of `filter_testlab` 0.8.0.
+
 ## 0.7.0 (2026-12-12)
 
 - The dialog offers the ready load testing exercises of `filter_testlab` 0.7.0.
