@@ -1,5 +1,7 @@
 # TestLab button for TinyMCE (tiny_testlab)
 
+**Website:** [TestLab on CodeLab Edu](https://codelabedu.com/software-testing-lab-moodle) · [playground](https://codelabedu.com/play-testlab) · [free question packs](https://codelabedu.com/packs)
+
 Inserts TestLab exercises, shown by [filter_testlab](https://github.com/blagojevicboban/moodle-filter_testlab), into any
 text edited with TinyMCE. Choose a ready exercise, optionally give it a title, and see it before you insert it. A double
 click on an exercise edits it.
