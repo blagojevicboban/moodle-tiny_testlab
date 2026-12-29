@@ -23,10 +23,15 @@
  */
 
 $string['buttontitle'] = 'Убаци TestLab вежбу';
+$string['customhelp'] = 'Опциони прилагођени testlab-v1 JSON сценарио (има предност у односу на готову вежбу)';
+$string['customlabel'] = 'Прилагођени сценарио (testlab-v1 JSON)';
 $string['dialogtitle'] = 'TestLab вежба';
 $string['error_invalid'] = 'Ова подешавања не чине исправну TestLab вежбу.';
 $string['insert'] = 'Убаци';
 $string['menuitem'] = 'TestLab вежба';
+$string['mode_interactive'] = 'Интерактивна вежба';
+$string['mode_readonly'] = 'Само за читање';
+$string['modelabel'] = 'Режим';
 $string['placeholder'] = 'TestLab вежба (приказује се када је TestLab филтер укључен)';
 $string['pluginname'] = 'TestLab';
 $string['presetlabel'] = 'Готова вежба';

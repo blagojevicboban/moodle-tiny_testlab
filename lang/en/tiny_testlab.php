@@ -23,10 +23,15 @@
  */
 
 $string['buttontitle'] = 'Insert a TestLab exercise';
+$string['customhelp'] = 'Optional custom testlab-v1 JSON scenario (overrides the preset when filled)';
+$string['customlabel'] = 'Custom scenario (testlab-v1 JSON)';
 $string['dialogtitle'] = 'TestLab exercise';
 $string['error_invalid'] = 'This combination of settings is not a valid TestLab exercise.';
 $string['insert'] = 'Insert';
 $string['menuitem'] = 'TestLab exercise';
+$string['mode_interactive'] = 'Interactive exercise';
+$string['mode_readonly'] = 'Read-only preview';
+$string['modelabel'] = 'Mode';
 $string['placeholder'] = 'TestLab exercise (shown when the TestLab filter is on)';
 $string['pluginname'] = 'TestLab';
 $string['presetlabel'] = 'Ready exercise';

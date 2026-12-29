@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 (2026-12-30)
+
+- Offers all 39 ready exercises of `filter_testlab` 1.1.0.
+- Mode selector in the dialog: Interactive exercise or Read-only preview (`data-readonly="1"`).
+- Optional custom `testlab-v1` JSON scenario field with live validation, preview and round-trip editing.
+- Requires `filter_testlab` 1.1.0 (`2026123000`).
+
 ## 1.0.0 (2026-12-12)
 
 First stable release for `filter_testlab` 1.0.0 (28 exercises).

@@ -25,11 +25,17 @@
     Context variables required for this template:
     * presets - id, name, selected
     * title - title the teacher set, or empty
+    * readonly - whether the exercise is shown in read-only mode
+    * custom - optional custom testlab-v1 JSON scenario
+    * hascustom - whether custom JSON is set
 
     Example context (json):
     {
         "presets": [{"id": "design-discount", "name": "Discount on a bill", "selected": true}],
-        "title": ""
+        "title": "",
+        "readonly": false,
+        "custom": "",
+        "hascustom": false
     }
 }}
 <div class="tiny-testlab-dialog">
@@ -47,6 +53,18 @@
         <input type="text" class="form-control" id="tiny-testlab-title" data-setting="title" value="{{title}}"
             maxlength="200" placeholder="{{#str}}titlehelp, tiny_testlab{{/str}}">
     </div>
+    <div class="mb-3">
+        <label for="tiny-testlab-mode">{{#str}}modelabel, tiny_testlab{{/str}}</label>
+        <select class="custom-select form-select" id="tiny-testlab-mode" data-setting="readonly">
+            <option value="0" {{^readonly}}selected{{/readonly}}>{{#str}}mode_interactive, tiny_testlab{{/str}}</option>
+            <option value="1" {{#readonly}}selected{{/readonly}}>{{#str}}mode_readonly, tiny_testlab{{/str}}</option>
+        </select>
+    </div>
+    <details class="mb-3"{{#hascustom}} open{{/hascustom}}>
+        <summary>{{#str}}customlabel, tiny_testlab{{/str}}</summary>
+        <textarea class="form-control text-monospace mt-2" id="tiny-testlab-custom" rows="6" spellcheck="false"
+            data-setting="custom" placeholder="{{#str}}customhelp, tiny_testlab{{/str}}">{{custom}}</textarea>
+    </details>
     <h3 class="h6">{{#str}}previewlabel, tiny_testlab{{/str}}</h3>
     <div data-region="preview"></div>
 </div>

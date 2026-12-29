@@ -47,7 +47,11 @@ const openDialog = async(editor, existingNode) => {
         strings[key] = values[i];
     });
     const existing = existingNode
-        ? readSettings(existingNode.getAttribute('data-preset'), existingNode.getAttribute('data-config')) : null;
+        ? readSettings(
+            existingNode.getAttribute('data-preset'),
+            existingNode.getAttribute('data-config'),
+            existingNode.getAttribute('data-readonly')
+        ) : null;
     if (existingNode && !existing) {
         Notification.alert(strings.dialogtitle, await getString('error_invalid', component));
         return;
@@ -56,6 +60,9 @@ const openDialog = async(editor, existingNode) => {
     const body = await Templates.render('tiny_testlab/dialog', {
         presets: PRESETS.map((p, i) => ({id: p.preset, name: names[i], selected: !!existing && p.preset === existing.preset})),
         title: existing ? existing.title : '',
+        readonly: existing ? existing.readonly : false,
+        custom: existing ? existing.custom : '',
+        hascustom: Boolean(existing && existing.custom),
     });
     const modal = await ModalSaveCancel.create({title: strings.dialogtitle, body, large: true, removeOnClose: true});
     modal.setSaveButtonText(existing ? strings.update : strings.insert);
@@ -68,6 +75,8 @@ const openDialog = async(editor, existingNode) => {
     const read = () => ({
         preset: root.querySelector('[data-setting="preset"]').value,
         title: root.querySelector('[data-setting="title"]').value,
+        readonly: root.querySelector('[data-setting="readonly"]').value === '1',
+        custom: root.querySelector('[data-setting="custom"]').value,
     });
 
     // The exercise as students will see it.

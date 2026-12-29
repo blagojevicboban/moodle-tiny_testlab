@@ -38,13 +38,26 @@ export const escapeHtml = (value) => String(value)
     .replace(/'/g, '&#39;');
 
 /**
- * Build the embed of a ready exercise. Without a title it refers to the preset, with a title it carries the scenario.
+ * Build the embed of a ready exercise or custom testlab-v1 JSON scenario.
  *
- * @param {{preset: string, title: string}} settings
+ * @param {{preset: string, title: string, readonly?: boolean, custom?: string}} settings
  * @param {string} placeholderText text shown when the filter is off
  * @returns {{ok: boolean, html?: string}}
  */
 export const buildEmbedHtml = (settings, placeholderText) => {
+    const ro = settings.readonly ? ' data-readonly="1"' : '';
+    const custom = (settings.custom || '').trim();
+    if (custom) {
+        const parsed = parseConfig(custom);
+        if (!parsed.config || parsed.errors.length) {
+            return {ok: false};
+        }
+        const attribute = `data-config="${escapeHtml(JSON.stringify(parsed.config))}"`;
+        return {
+            ok: true,
+            html: `<div class="testlab-embed" data-testlab="1"${ro} ${attribute}><p>${escapeHtml(placeholderText)}</p></div>`,
+        };
+    }
     const config = presetById(settings.preset);
     if (!config) {
         return {ok: false};
@@ -58,27 +71,36 @@ export const buildEmbedHtml = (settings, placeholderText) => {
         }
         attribute = `data-config="${escapeHtml(JSON.stringify(config))}"`;
     }
-    return {ok: true, html: `<div class="testlab-embed" data-testlab="1" ${attribute}><p>${escapeHtml(placeholderText)}</p></div>`};
+    return {
+        ok: true,
+        html: `<div class="testlab-embed" data-testlab="1"${ro} ${attribute}><p>${escapeHtml(placeholderText)}</p></div>`,
+    };
 };
 
 /**
- * The settings of an existing embed, or null for a scenario the dialog cannot edit without losing it.
+ * The settings of an existing embed, or null when invalid.
  *
  * @param {string|null} preset value of data-preset
  * @param {string|null} raw value of data-config
- * @returns {{preset: string, title: string}|null}
+ * @param {string|null} [readonlyAttr] value of data-readonly
+ * @returns {{preset: string, title: string, readonly: boolean, custom: string}|null}
  */
-export const readSettings = (preset, raw) => {
+export const readSettings = (preset, raw, readonlyAttr = null) => {
+    const readonly = readonlyAttr === '1';
     if (raw === null) {
-        return presetById(preset) ? {preset, title: ''} : null;
+        return presetById(preset) ? {preset, title: '', readonly, custom: ''} : null;
     }
     const {config} = parseConfig(raw);
-    const base = config && presetById(config.preset);
-    if (!base) {
+    if (!config) {
         return null;
     }
-    // Only the title may differ from the preset.
-    const {title = '', ...meta} = config.meta || {};
-    const same = JSON.stringify({...config, meta}) === JSON.stringify({...base, meta: base.meta || {}});
-    return same ? {preset: config.preset, title} : null;
+    const base = presetById(config.preset);
+    if (base) {
+        const {title = '', ...meta} = config.meta || {};
+        const same = JSON.stringify({...config, meta}) === JSON.stringify({...base, meta: base.meta || {}});
+        if (same) {
+            return {preset: config.preset, title, readonly, custom: ''};
+        }
+    }
+    return {preset: 'design-discount', title: '', readonly, custom: JSON.stringify(config, null, 2)};
 };

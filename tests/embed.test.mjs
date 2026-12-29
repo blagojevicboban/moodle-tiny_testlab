@@ -41,18 +41,32 @@ test('with a title the embed carries the scenario and can be edited again', () =
     const title = '"Our" <program> & co';
     const {html} = buildEmbedHtml({preset: 'design-discount', title}, '');
     assert.ok(!html.includes('<program>'));
-    assert.deepEqual(readSettings(null, attribute(html, 'data-config')), {preset: 'design-discount', title});
+    assert.deepEqual(readSettings(null, attribute(html, 'data-config')),
+        {preset: 'design-discount', title, readonly: false, custom: ''});
+});
+
+test('readonly mode and custom JSON round-trip', () => {
+    const {html} = buildEmbedHtml({preset: 'design-discount', title: '', readonly: true}, '');
+    assert.equal(attribute(html, 'data-readonly'), '1');
+    assert.deepEqual(readSettings(attribute(html, 'data-preset'), null, attribute(html, 'data-readonly')),
+        {preset: 'design-discount', title: '', readonly: true, custom: ''});
+
+    const changed = JSON.parse(attribute(buildEmbedHtml({preset: 'design-discount', title: 't'}, '').html, 'data-config'));
+    changed.task.maxTests = 1;
+    const customEmbed = buildEmbedHtml({preset: 'design-discount', title: '', custom: JSON.stringify(changed)}, '');
+    assert.equal(customEmbed.ok, true);
+    const read = readSettings(null, attribute(customEmbed.html, 'data-config'));
+    assert.equal(JSON.parse(read.custom).task.maxTests, 1);
 });
 
 test('what the dialog cannot edit', () => {
     assert.equal(buildEmbedHtml({preset: 'nothing', title: ''}, '').ok, false);
     assert.equal(buildEmbedHtml({preset: 'design-discount', title: 'a'.repeat(201)}, '').ok, false);
+    assert.equal(buildEmbedHtml({preset: 'design-discount', title: '', custom: '{bad'}, '').ok, false);
     assert.equal(readSettings('nothing', null), null);
     assert.equal(readSettings(null, '{'), null);
-    const changed = JSON.parse(attribute(buildEmbedHtml({preset: 'design-discount', title: 't'}, '').html, 'data-config'));
-    changed.task.maxTests = 1;
-    assert.equal(readSettings(null, JSON.stringify(changed)), null);
-    assert.deepEqual(readSettings('design-discount', null), {preset: 'design-discount', title: ''});
+    assert.deepEqual(readSettings('design-discount', null),
+        {preset: 'design-discount', title: '', readonly: false, custom: ''});
 });
 
 test('escaping', () => {
