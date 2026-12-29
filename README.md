@@ -6,7 +6,7 @@ Inserts TestLab exercises, shown by [filter_testlab](https://github.com/blagojev
 text edited with TinyMCE. Choose a ready exercise, optionally give it a title, and see it before you insert it. A double
 click on an exercise edits it.
 
-**Status: 1.0.0 stable.** Every ready exercise of the filter: test design, coverage, unit testing, web services, web applications, load testing and test documents.
+**Status: 1.1.0 stable.** Every ready exercise of the filter: test design, coverage, unit testing, web services, web applications, load testing and test documents.
 
 Needs `filter_testlab`. Moodle 4.5 to 5.3. Put the plugin in `lib/editor/tiny/plugins/testlab`.
 
